@@ -1,650 +1,450 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
-  <!-- Replace the content tag with appropriate information -->
-  <meta name="description" content="DESCRIPTION META TAG">
-  <meta property="og:title" content="SOCIAL MEDIA TITLE TAG"/>
-  <meta property="og:description" content="SOCIAL MEDIA DESCRIPTION TAG TAG"/>
-  <meta property="og:url" content="URL OF THE WEBSITE"/>
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
-  <meta property="og:image" content="static/image/your_banner_image.png" />
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
-
-
-  <meta name="twitter:title" content="TWITTER BANNER TITLE META TAG">
-  <meta name="twitter:description" content="TWITTER BANNER DESCRIPTION META TAG">
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
-  <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- Keywords for your paper to be indexed by-->
-  <meta name="keywords" content="KEYWORDS SHOULD BE PLACED HERE">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CART · Learning Where and What to Restore for Composite Image Restoration (NeurIPS 2026)</title>
+  <meta name="description" content="CART (Composite-Adaptive Routing and Task Conditioning) restores images with multiple co-occurring degradations by learning where to spend computation and what degradation cues should guide restoration. NeurIPS 2026.">
+  <meta name="keywords" content="composite image restoration, all-in-one image restoration, mixture of experts, adaptive computation, multi-hot degradation classification, CDD-11, CART, Cat-AIR, NeurIPS 2026">
+  <link rel="canonical" href="https://kongwanbianjinyu.github.io/Cat-AIR/">
 
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Learning Where and What to Restore for Composite Image Restoration (NeurIPS 2026)">
+  <meta property="og:description" content="CART routes image patches to capacity-graded experts (where) and images to degradation-specific experts via multi-hot task conditioning (what). State of the art on CDD-11 and the 3-/5-task all-in-one benchmarks.">
+  <meta property="og:url" content="https://kongwanbianjinyu.github.io/Cat-AIR/">
+  <meta property="og:image" content="https://kongwanbianjinyu.github.io/Cat-AIR/static/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Learning Where and What to Restore for Composite Image Restoration (NeurIPS 2026)">
+  <meta name="twitter:description" content="CART: composite-adaptive routing and task conditioning for images with multiple co-occurring degradations.">
+  <meta name="twitter:image" content="https://kongwanbianjinyu.github.io/Cat-AIR/static/images/og-image.jpg">
 
-  <title>Cat-AIR: Content- & Task-Aware All-in-One Image Restoration</title>
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-  rel="stylesheet">
+  <meta name="citation_title" content="Learning Where and What to Restore for Composite Image Restoration">
+  <meta name="citation_author" content="Jiang, Jiachen">
+  <meta name="citation_author" content="Ding, Tianyu">
+  <meta name="citation_author" content="Zhang, Ke">
+  <meta name="citation_author" content="Zhou, Jinxin">
+  <meta name="citation_author" content="Chen, Tianyi">
+  <meta name="citation_author" content="Zharkov, Ilya">
+  <meta name="citation_author" content="Zhu, Zhihui">
+  <meta name="citation_author" content="Liang, Luming">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Advances in Neural Information Processing Systems (NeurIPS)">
+  <meta name="citation_arxiv_id" content="2503.17915">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2503.17915">
 
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script src="static/js/bulma-carousel.min.js"></script>
-  <script src="static/js/bulma-slider.min.js"></script>
-  <script src="static/js/index.js"></script>
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+  <script src="static/js/main.js" defer></script>
 </head>
 <body>
 
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap topnav-inner">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CART
+    </a>
+    <div class="topnav-links">
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#comparison">Comparison</a>
+      <a href="#analysis">Analysis</a>
+      <a href="#bibtex">BibTeX</a>
+    </div>
+  </div>
+</nav>
 
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">Cat-AIR: Content- & Task-Aware All-in-One Image Restoration</h1>
-            <div class="is-size-5 publication-authors">
-              <!-- Paper authors -->
-              <span class="author-block">
-                <a href="https://scholar.google.com/citations?user=MNgI0PUAAAAJ&hl=en" target="_blank">Jiachen Jiang</a><sup>1*</sup>,</span>
-                <span class="author-block">
-                  <a href="https://www.tianyuding.com/" target="_blank">Tianyu Ding</a><sup>2*†</sup>,</span>
-                  <span class="author-block">
-                  <a href="https://bwgzk.github.io/KeZhang.github.io/" target="_blank">Ke Zhang</a><sup>3</sup>,</span>
-                  <span class="author-block">
-                  <a href="https://scholar.google.com/citations?user=XR5CQJcAAAAJ&hl=en" target="_blank">Jinxin Zhou</a><sup>1</sup>,</span>
-                  <span class="author-block">
-                  <a href="https://scholar.google.com/citations?user=2BahjdkAAAAJ&hl=en" target="_blank">Tianyi Chen</a><sup>2</sup>,</span>
-                  <span class="author-block">
-                  <a href="https://www.microsoft.com/applied-sciences/people/ilya-zharkov" target="_blank">llya Zharkov</a><sup>2</sup>,</span>
-                  <span class="author-block">
-                  <a href="https://zhihuizhu.github.io/" target="_blank">Zhihui Zhu</a><sup>1</sup>,</span>
-                  <span class="author-block">
-                  <a href="https://sites.google.com/site/lumingliangshomepage/" target="_blank">Luming Liang</a><sup>2†</sup>,</span>
-                  </div>
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="venue">NeurIPS 2026</p>
+    <h1>Learning <span class="hl-where">Where</span> and <span class="hl-what">What</span> to Restore<br class="br-wide"> for Composite Image Restoration</h1>
+    <p class="method-name"><strong>CART</strong><span aria-hidden="true"> · </span><span class="sr-only">: </span>Composite-Adaptive Routing and Task Conditioning</p>
 
-                  <div class="is-size-5 publication-authors">
-                    <span class="author-block"><sup>1</sup>The Ohio State University, <sup>2</sup>Microsoft, <sup>3</sup>Johns Hopkins University<br></span>
-                    <span class="eql-cntrb"><small><br><sup>*</sup>Indicates Equal Contribution, <sup>†</sup>Indicates Corresponding Author</small></span>
-                  </div>
+    <ul class="authors">
+      <li><a href="https://kongwanbianjinyu.github.io/">Jiachen Jiang</a><sup>1,*</sup></li>
+      <li><a href="https://www.tianyuding.com/">Tianyu Ding</a><sup>2,*,†</sup></li>
+      <li><a href="https://bwgzk.github.io/KeZhang.github.io/">Ke Zhang</a><sup>3</sup></li>
+      <li><a href="https://scholar.google.com/citations?user=XR5CQJcAAAAJ&amp;hl=en">Jinxin Zhou</a><sup>2</sup></li>
+      <li><a href="https://scholar.google.com/citations?user=2BahjdkAAAAJ&amp;hl=en">Tianyi Chen</a><sup>2</sup></li>
+      <li><a href="https://www.microsoft.com/applied-sciences/people/ilya-zharkov">Ilya Zharkov</a><sup>2</sup></li>
+      <li><a href="https://zhihuizhu.github.io/">Zhihui Zhu</a><sup>1</sup></li>
+      <li><a href="https://sites.google.com/site/lumingliangshomepage/">Luming Liang</a><sup>2,†</sup></li>
+    </ul>
+    <ul class="affils">
+      <li><sup>1</sup>The Ohio State University</li>
+      <li><sup>2</sup>Microsoft</li>
+      <li><sup>3</sup>Johns Hopkins University</li>
+    </ul>
+    <p class="author-notes"><sup>*</sup>Equal contribution &nbsp;&nbsp;<sup>†</sup>Corresponding authors</p>
 
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                         <!-- Arxiv PDF link -->
-                      <span class="link-block">
-                        <a href="https://www.arxiv.org/pdf/2503.17915" target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Paper</span>
-                      </a>
-                    </span>
+    <div class="buttons">
+      <a class="btn" href="https://arxiv.org/pdf/2503.17915">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Paper
+      </a>
+      <a class="btn" href="https://arxiv.org/abs/2503.17915">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>arXiv
+      </a>
+      <a class="btn btn-ghost" href="#bibtex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1M16 4h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></svg>BibTeX
+      </a>
+    </div>
+    <p class="formerly">Formerly titled <em>Cat-AIR: Content and Task-Aware All-in-One Image Restoration</em> (<a href="https://arxiv.org/abs/2503.17915v1">arXiv v1</a>).</p>
+  </div>
+</header>
 
-                    <!-- ArXiv abstract Link -->
-                <span class="link-block">
-                  <a href="https://www.arxiv.org/abs/2503.17915" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                  </a>
-                </span>
+<main>
 
-                    <!-- Supplementary PDF link -->
-                    <!-- <span class="link-block">
-                      <a href="static/pdfs/supplementary_material.pdf" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Supplementary</span>
-                    </a>
-                  </span> -->
+  <section class="section section-tight" id="overview" aria-label="Overview">
+    <div class="wrap">
+      <figure class="figure">
+        <div class="figure-card"><img src="static/images/teaser.jpg" width="2400" height="535" alt="Left: a windmill image split into patches, each colored by the expert it is routed to, from E1 for flat sky to E4 for detailed structures. Right: the expert chosen at each decoder block for low-light, rain, and low-light plus rain inputs; the composite path blends the two single-degradation paths."></div>
+        <figcaption><strong>Composite restoration needs to decide where and what to restore.</strong> <em>Left (where):</em> every patch is routed to one of four capacity-graded experts, from E<sub>1</sub> (simple) to E<sub>4</sub> (complex); flat regions use lightweight experts and detailed regions use high-capacity ones. <em>Right (what):</em> the expert chosen at each decoder block traces a path; each degradation follows its own trajectory, and the composite Low+Rain path (dashed) blends its constituents.</figcaption>
+      </figure>
 
-                  <!-- Github link -->
-                  <span class="link-block">
-                    <a href="https://github.com/kongwanbianjinyu/Content-Task-All-in-One-Image-Restoration" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
+      <div class="stats">
+        <div class="stat">
+          <p class="stat-label">Average PSNR on CDD-11</p>
+          <p class="stat-value">29.95 <span class="unit">dB</span></p>
+          <p class="stat-delta good">+0.90 dB vs. MoCE-IR</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">CDD-11 conditions ranked best</p>
+          <p class="stat-value">10 <span class="unit">of 11</span></p>
+          <p class="stat-delta">in PSNR · all 11 in SSIM</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Compute per 128×128 input</p>
+          <p class="stat-value">19.47 <span class="unit">GFLOPs</span></p>
+          <p class="stat-delta good">−26% vs. MoCE-IR</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Runtime on one A5000</p>
+          <p class="stat-value">32.11 <span class="unit">ms</span></p>
+          <p class="stat-delta">Fastest of all compared methods</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-                <!-- Demo link -->
-                <span class="link-block">
-                  <a href="https://huggingface.co/spaces/jiachenjiang/Cat-AIR" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="fas fa-play"></i>
-                  </span>
-                  <span>Demo 🤗</span>
-                  </a>
-                </span>
+  <section class="section alt" id="abstract">
+    <div class="wrap prose">
+      <p class="eyebrow">Abstract</p>
+      <h2 class="sr-only">Abstract</h2>
+      <p class="abstract">Real-world degraded images often contain multiple co-occurring degradation types, making composite image restoration fundamentally different from the single-degradation setting assumed by most existing all-in-one methods. These methods typically apply uniform spatial computation and single-label task conditioning, limiting both spatial adaptivity and explicit modeling of degradation mixtures. We propose CART (Composite-Adaptive Routing and Task Conditioning), a unified framework that jointly decides <em>where</em> to spend computation and <em>what</em> degradation cues should guide restoration: a spatial mixer routes patches to graded-capacity experts by local restoration difficulty, and a channel mixer routes each image through degradation-specific experts, conditioned on the global task feature with multi-hot classification supervision. Empirically, CART achieves state-of-the-art performance for composite degradation restoration on CDD-11 and delivers the best results to date on the conventional 3-task and 5-task all-in-one benchmarks.</p>
+    </div>
+  </section>
 
-                <!-- Models link -->
-                <span class="link-block">
-                  <a href="https://huggingface.co/collections/jiachenjiang/cat-air-6703f63c41373954c1f36aa0" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="fas fa-cube"></i>
-                  </span>
-                  <span>Models 🤗</span>
-                  </a>
-                </span>
+  <section class="section" id="motivation">
+    <div class="wrap split">
+      <div class="split-text">
+        <p class="eyebrow">Motivation</p>
+        <h2>Degradations rarely come alone</h2>
+        <p>In the wild, rain, snow, haze and low light co-occur in varying proportions rather than as one dominant corruption. Restoring such <strong>composite</strong> degradations breaks two assumptions built into most all-in-one models:</p>
+        <ul class="ticks">
+          <li><strong>Difficulty varies across the image.</strong> A uniform sky needs little computation, while dense edges under mixed degradations need much more. Yet most architectures spend the same computation on every region.</li>
+          <li><strong>The degradation label is a set.</strong> <var>M</var> elemental types give 2<sup><var>M</var></sup>&thinsp;−&thinsp;1 possible mixtures, and a single image-level prompt or label cannot say that several degradations are present at once.</li>
+        </ul>
+      </div>
+      <figure class="figure split-media">
+        <div class="figure-card"><img src="static/images/degradation.jpg" width="1400" height="1021" loading="lazy" alt="Two real-world photos with donut charts. A person walking in heavy rain is estimated as 46.8% rain, 29.0% low-light and 24.2% haze; a snowy forest as 36.0% snow, 35.9% haze and 28.1% low-light."></div>
+        <figcaption>Real-world samples contain several co-occurring degradations. The proportions are predicted by CART’s channel mixer.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-                
-            </div>
+  <section class="section alt" id="method">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Method</p>
+        <h2>Two routers: one for <span class="hl-where">where</span>, one for <span class="hl-what">what</span></h2>
+        <p class="lead">CART is a four-level U-Net whose blocks alternate a <strong>spatial mixer</strong>, which decides where to spend computation, and a <strong>channel mixer</strong>, which decides what degradation cues guide restoration. Each mixer chooses among <var>K</var>&thinsp;=&thinsp;4 experts of graded capacity.</p>
+      </div>
+
+      <figure class="figure">
+        <div class="figure-card"><img src="static/images/network.png" width="2400" height="1103" loading="lazy" alt="CART architecture: a U-Net encoder-decoder of alternating spatial and channel mixer blocks. A content feature module feeds a content router that assigns patches to spatial experts E1 to E4. A task feature module at the bottleneck, behind a stop-gradient, feeds a multi-hot classification head trained with BCE loss and a task router that assigns each image to channel experts E1 to E4."></div>
+        <figcaption><strong>Overview of CART.</strong> The spatial mixer routes each patch to one of <var>K</var> experts of graded capacity by local restoration difficulty. A task feature module extracts a global task feature <var>g</var> at the bottleneck, supervised with multi-hot degradation classification; the channel mixer uses it to route each image through one of <var>K</var> channel-attention experts in the decoder.</figcaption>
+      </figure>
+
+      <div class="mixers">
+        <article class="mixer mixer-where">
+          <p class="mixer-kicker">Where to spend computation</p>
+          <h3>Spatial mixer</h3>
+          <p>Each block holds four windowed self-attention experts with the same structure but growing hidden width. A lightweight <strong>content router</strong> sees each patch’s local embedding, a global content descriptor taken from first-level encoder features (which still keep fine detail), and the patch position, then sends the patch to exactly one expert.</p>
+          <div class="ladder" role="img" aria-label="Hidden width of the four spatial experts at the first level: E1 12, E2 24, E3 36, E4 48 channels.">
+            <div class="rung"><span class="rung-name">E<sub>1</sub></span><span class="rung-track"><span class="rung-bar" style="--w:25%;--c:var(--e1)"></span></span><span class="rung-val">12</span></div>
+            <div class="rung"><span class="rung-name">E<sub>2</sub></span><span class="rung-track"><span class="rung-bar" style="--w:50%;--c:var(--e2)"></span></span><span class="rung-val">24</span></div>
+            <div class="rung"><span class="rung-name">E<sub>3</sub></span><span class="rung-track"><span class="rung-bar" style="--w:75%;--c:var(--e3)"></span></span><span class="rung-val">36</span></div>
+            <div class="rung"><span class="rung-name">E<sub>4</sub></span><span class="rung-track"><span class="rung-bar" style="--w:100%;--c:var(--e4)"></span></span><span class="rung-val">48</span></div>
+            <p class="ladder-note">Expert hidden width (channels, first level)</p>
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+          <p class="mixer-foot">Flat regions go to light experts; textured, heavily degraded regions get full capacity.</p>
+        </article>
 
-
-<!-- Start of Selection -->
-<div class="container">
-  <!-- <h2 class="title has-text-centered">Demonstrations</h2> -->
-  <div class="columns is-multiline">
-    <div class="column is-one-fifth">
-      <h3 class="subtitle has-text-centered">Denoise</h3>
-      <div class="image-comparison-group">
-        <div class="image-comparison">
-          <img class="image-before" src="static/images/noisy_0023.png" alt="Noisy">
-          <img class="image-after" src="static/images/0023.png" alt="Clean">
-          <div class="slider-line"></div>
-          <div class="slider-handle"></div>
-        </div>
-        <div class="image-comparison">
-          <img class="image-before" src="static/images/noisy_0023.png" alt="Noisy">
-          <img class="image-after" src="static/images/mask_0023.png" alt="Mask">
-        </div>
-      </div>
-    </div>
-
-    <div class="column is-one-fifth">
-      <h3 class="subtitle has-text-centered">Derain</h3>
-      <div class="image-comparison-group">
-        <div class="image-comparison">
-          <img class="image-before" src="static/images/rain_070.png" alt="Noisy">
-          <img class="image-after" src="static/images/derain_070.png" alt="Clean">
-          <div class="slider-line"></div>
-          <div class="slider-handle"></div>
-        </div>
-        <div class="image-comparison">
-          <img class="image-before" src="static/images/rain_070.png" alt="Noisy">
-          <img class="image-after" src="static/images/mask_derain_070.png" alt="Mask">
-        </div>
-      </div>
-    </div>
-
-    <div class="column is-one-fifth">
-      <h3 class="subtitle has-text-centered">Dehaze</h3>
-      <div class="image-comparison-group">
-        <div class="image-comparison">
-          <img class="image-before" src="static/images/hazy_0003_0.8_0.2.jpg" alt="Before">
-          <img class="image-after" src="static/images/dehaze_0003_0.8_0.2.png" alt="After">
-          <div class="slider-line"></div>
-          <div class="slider-handle"></div>
-        </div>
-        <div class="image-comparison">
-          <img class="image-before" src="static/images/hazy_0003_0.8_0.2.jpg" alt="Before">
-          <img class="image-after" src="static/images/mask_0003_0.8_0.2.png" alt="Mask">
-        </div>
-      </div>
-    </div>
-
-    <div class="column is-one-fifth">
-      <h3 class="subtitle has-text-centered">Deblur</h3>
-      <div class="image-comparison-group">
-        <div class="image-comparison">
-          <img class="image-before" src="static/images/blur_GOPR0384_11_00_000012.png" alt="Before">
-          <img class="image-after" src="static/images/deblur_GOPR0384_11_00_000012.png" alt="After">
-          <div class="slider-line"></div>
-          <div class="slider-handle"></div>
-        </div>
-        <div class="image-comparison">
-          <img class="image-before" src="static/images/blur_GOPR0384_11_00_000012.png" alt="Before">
-          <img class="image-after" src="static/images/mask_GOPR0384_11_00_000012.png" alt="Mask">
-        </div>
-      </div>
-    </div>
-
-    <div class="column is-one-fifth">
-      <h3 class="subtitle has-text-centered">Light Enhancement</h3>
-      <div class="image-comparison-group">
-        <div class="image-comparison">
-          <img class="image-before" src="static/images/lowlight_780.png" alt="Before">
-          <img class="image-after" src="static/images/delowlight_780.png" alt="After">
-          <div class="slider-line"></div>
-          <div class="slider-handle"></div>
-        </div>
-        <div class="image-comparison">
-          <img class="image-before" src="static/images/lowlight_780.png" alt="Before">
-          <img class="image-after" src="static/images/mask_delowlight_780.png" alt="Mask">
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- End of Selection -->
-
-
-<!-- TL;DR Section -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-full-width">
-          <div class="content has-text-centered">
-            <h2 class="title">TL;DR</h2>
-            <p>
-              We present <strong> Cat-AIR </strong> 🚀, an efficient all-in-one image restoration framework that adaptively balances local and global information via alternating spatial-channel attention, using task- and content-aware routing to allocate convolution or self-attention based on region and task complexity.
-            </p>
-            <p>
-              🔥🔥 More content comming soon: codes, demos, models.
-            </p>
+        <article class="mixer mixer-what">
+          <p class="mixer-kicker">What degradation cues to use</p>
+          <h3>Channel mixer</h3>
+          <p>A task feature module at the bottleneck extracts a global task feature <var>g</var>, supervised by <strong>multi-hot classification</strong>: one binary output per elemental degradation instead of one class per mixture. A stop-gradient keeps this objective out of the shared encoder. At every decoder block, a <strong>task router</strong> uses <var>g</var> to send the whole image through one of four channel-attention experts.</p>
+          <div class="multihot" role="img" aria-label="Multi-hot target for a low-light plus haze plus rain input: Low 1, Haze 1, Rain 1, Snow 0.">
+            <span class="chip on">Low <b>1</b></span><span class="chip on">Haze <b>1</b></span><span class="chip on">Rain <b>1</b></span><span class="chip">Snow <b>0</b></span>
+            <p class="ladder-note">Multi-hot target for a Low + Haze + Rain input</p>
           </div>
+          <p class="mixer-foot">Different degradations activate their own parameters, with no task label needed at inference.</p>
+        </article>
+      </div>
+
+      <div class="split split-reverse pca">
+        <figure class="figure split-media">
+          <div class="figure-card"><img src="static/images/pca.png" width="1200" height="1077" loading="lazy" alt="PCA scatter of task features on CDD-11. Clusters for Low, Haze, Rain and Snow are well separated, and composite clusters such as Haze-Rain and Low-Haze sit between their single-degradation constituents."></div>
+          <figcaption>PCA of the task feature <var>g</var> across CDD-11 conditions.</figcaption>
+        </figure>
+        <div class="split-text">
+          <h3>A compositional task representation</h3>
+          <p>Treating every mixture as its own class discards the fact that haze&thinsp;+&thinsp;rain is related to both haze and rain, and the number of classes grows as 2<sup><var>M</var></sup>&thinsp;−&thinsp;1. Multi-hot supervision keeps that structure. In the learned task feature, clusters for different degradations are well separated, and <strong>each composite cluster lies between its single-degradation constituents</strong>. Parameter sharing across related tasks thus emerges from the learned representation rather than from a fixed architectural choice.</p>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
+  <section class="section" id="results">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Results</p>
+        <h2>State of the art on composite and standard benchmarks</h2>
+        <p class="lead">One unified model per benchmark. The main evaluation is <strong>CDD-11</strong>, which covers single, double and triple combinations of low-light (L), haze (H), rain (R) and snow (S). To check that the design still helps when only one degradation is present, CART is also evaluated on the conventional 3-task and 5-task all-in-one benchmarks.</p>
+      </div>
 
-<!-- Teaser image -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-full-width">
-          <div class="image-container" style="text-align: center;">
-            <img src="static/images/moti.png" alt="Overview Image" style="max-width: 100%; height: auto;">
+      <div class="tabs" data-tabs>
+        <div class="tablist" role="tablist" aria-label="Result tables">
+          <button role="tab" id="tab-cdd" aria-controls="panel-cdd" aria-selected="true">Composite · CDD-11</button>
+          <button role="tab" id="tab-3d" aria-controls="panel-3d" aria-selected="false" tabindex="-1">All-in-one · 3 tasks</button>
+          <button role="tab" id="tab-5d" aria-controls="panel-5d" aria-selected="false" tabindex="-1">All-in-one · 5 tasks</button>
+          <button role="tab" id="tab-abl" aria-controls="panel-abl" aria-selected="false" tabindex="-1">Ablations</button>
+        </div>
+
+        <div role="tabpanel" id="panel-cdd" aria-labelledby="tab-cdd" tabindex="0">
+          <p class="table-caption" id="cap-cdd">All methods are trained from scratch on CDD-11; Avg is the macro-average over the 11 conditions. CART ranks best on 10 of 11 conditions in PSNR and on all 11 in SSIM. Its lead grows on mixtures, e.g. <strong>+1.68 dB on H+R</strong> and <strong>+2.09 dB on H+S</strong> over MoCE-IR.</p>
+          <div class="table-scroll"><table class="results" aria-describedby="cap-cdd">
+<thead>
+<tr class="group"><th></th><th colspan="4">Single</th><th colspan="5">Two degradations</th><th colspan="2">Three</th><th colspan="1" class="avg"></th></tr>
+<tr><th scope="col">Method</th><th scope="col">L</th><th scope="col">H</th><th scope="col">R</th><th scope="col">S</th><th scope="col">L+H</th><th scope="col">L+R</th><th scope="col">L+S</th><th scope="col">H+R</th><th scope="col">H+S</th><th scope="col">L+H+R</th><th scope="col">L+H+S</th><th scope="col" class="avg">Avg</th></tr>
+</thead><tbody>
+<tr><th scope="row">AirNet</th><td><span class="p">24.83</span><span class="s">.778</span></td><td><span class="p">24.21</span><span class="s">.951</span></td><td><span class="p">26.55</span><span class="s">.891</span></td><td><span class="p">26.79</span><span class="s">.919</span></td><td><span class="p">23.23</span><span class="s">.779</span></td><td><span class="p">22.82</span><span class="s">.710</span></td><td><span class="p">23.29</span><span class="s">.723</span></td><td><span class="p">22.21</span><span class="s">.868</span></td><td><span class="p">23.29</span><span class="s">.901</span></td><td><span class="p">21.80</span><span class="s">.708</span></td><td><span class="p">22.24</span><span class="s">.725</span></td><td class="avg"><span class="p">23.75</span><span class="s">.814</span></td></tr>
+<tr><th scope="row">PromptIR</th><td><span class="p">26.32</span><span class="s">.805</span></td><td><span class="p">26.10</span><span class="s">.969</span></td><td><span class="p">31.56</span><span class="s">.946</span></td><td><span class="p">31.53</span><span class="s">.960</span></td><td><span class="p">24.49</span><span class="s">.789</span></td><td><span class="p">25.05</span><span class="s">.771</span></td><td><span class="p">24.51</span><span class="s">.761</span></td><td><span class="p">24.54</span><span class="s">.924</span></td><td><span class="p">23.70</span><span class="s">.925</span></td><td><span class="p">23.74</span><span class="s">.752</span></td><td><span class="p">23.33</span><span class="s">.747</span></td><td class="avg"><span class="p">25.90</span><span class="s">.850</span></td></tr>
+<tr><th scope="row">WGWSNet</th><td><span class="p">24.39</span><span class="s">.774</span></td><td><span class="p">27.90</span><span class="s">.982</span></td><td><span class="p">33.15</span><span class="s">.964</span></td><td><span class="p">34.43</span><span class="s">.973</span></td><td><span class="p">24.27</span><span class="s">.800</span></td><td><span class="p">25.06</span><span class="s">.772</span></td><td><span class="p">24.60</span><span class="s">.765</span></td><td><span class="p">27.23</span><span class="s">.955</span></td><td><span class="p">27.65</span><span class="s">.960</span></td><td><span class="p">23.90</span><span class="s">.772</span></td><td><span class="p">23.97</span><span class="s">.771</span></td><td class="avg"><span class="p">26.96</span><span class="s">.863</span></td></tr>
+<tr><th scope="row">WeatherDiff</th><td><span class="p">23.58</span><span class="s">.763</span></td><td><span class="p">21.99</span><span class="s">.904</span></td><td><span class="p">24.85</span><span class="s">.885</span></td><td><span class="p">24.80</span><span class="s">.888</span></td><td><span class="p">21.83</span><span class="s">.756</span></td><td><span class="p">22.69</span><span class="s">.730</span></td><td><span class="p">22.12</span><span class="s">.707</span></td><td><span class="p">21.25</span><span class="s">.868</span></td><td><span class="p">21.99</span><span class="s">.868</span></td><td><span class="p">21.23</span><span class="s">.716</span></td><td><span class="p">21.04</span><span class="s">.698</span></td><td class="avg"><span class="p">22.49</span><span class="s">.799</span></td></tr>
+<tr><th scope="row">OneRestore</th><td><span class="p">26.48</span><span class="s">.826</span></td><td><span class="p">32.52</span><span class="s">.990</span></td><td><span class="p">33.40</span><span class="s">.964</span></td><td><span class="p">34.31</span><span class="s">.973</span></td><td><span class="p">25.79</span><span class="s">.822</span></td><td><span class="p">25.58</span><span class="s">.799</span></td><td><span class="p">25.19</span><span class="s">.789</span></td><td><span class="p">29.99</span><span class="s">.957</span></td><td><span class="p">30.21</span><span class="s">.964</span></td><td><span class="p">24.78</span><span class="s">.788</span></td><td><span class="p">24.90</span><span class="s">.791</span></td><td class="avg"><span class="p">28.47</span><span class="s">.878</span></td></tr>
+<tr><th scope="row">MoCE-IR</th><td><span class="p best">27.26</span><span class="s">.824</span></td><td><span class="p">32.66</span><span class="s">.990</span></td><td><span class="p">34.31</span><span class="s">.970</span></td><td><span class="p">35.91</span><span class="s">.980</span></td><td><span class="p">26.24</span><span class="s">.817</span></td><td><span class="p">26.25</span><span class="s">.800</span></td><td><span class="p">26.04</span><span class="s">.793</span></td><td><span class="p">29.93</span><span class="s">.964</span></td><td><span class="p">30.19</span><span class="s">.970</span></td><td><span class="p">25.41</span><span class="s">.789</span></td><td><span class="p">25.39</span><span class="s">.790</span></td><td class="avg"><span class="p">29.05</span><span class="s">.881</span></td></tr>
+<tr class="ours"><th scope="row">CART <span class="ours-tag">ours</span></th><td><span class="p">27.05</span><span class="s best">.836</span></td><td><span class="p best">34.52</span><span class="s best">.994</span></td><td><span class="p best">35.46</span><span class="s best">.976</span></td><td><span class="p best">37.54</span><span class="s best">.983</span></td><td><span class="p best">26.40</span><span class="s best">.836</span></td><td><span class="p best">26.40</span><span class="s best">.819</span></td><td><span class="p best">26.33</span><span class="s best">.814</span></td><td><span class="p best">31.61</span><span class="s best">.974</span></td><td><span class="p best">32.28</span><span class="s best">.978</span></td><td><span class="p best">25.93</span><span class="s best">.813</span></td><td><span class="p best">25.96</span><span class="s best">.814</span></td><td class="avg"><span class="p best">29.95</span><span class="s best">.894</span></td></tr>
+</tbody></table></div>
+          <p class="table-key">Each cell shows PSNR (dB) above SSIM. <b>Bold</b> is the best value in its column.</p>
+        </div>
+
+        <div role="tabpanel" id="panel-3d" aria-labelledby="tab-3d" tabindex="0" hidden>
+          <p class="table-caption" id="cap-3d">Dehazing on SOTS, deraining on Rain100L and Gaussian denoising on BSD68. CART has the best average, <strong>+0.37 dB</strong> over MoCE-IR, with the largest gain on heavy noise: <strong>+0.90 dB at σ&thinsp;=&thinsp;50</strong>.</p>
+          <div class="table-scroll"><table class="results" aria-describedby="cap-3d">
+<thead>
+<tr class="group"><th></th><th colspan="1">Dehazing</th><th colspan="1">Deraining</th><th colspan="3">Denoising (BSD68)</th><th colspan="1" class="avg"></th></tr>
+<tr><th scope="col">Method</th><th scope="col">SOTS</th><th scope="col">Rain100L</th><th scope="col">&sigma;&thinsp;=&thinsp;15</th><th scope="col">&sigma;&thinsp;=&thinsp;25</th><th scope="col">&sigma;&thinsp;=&thinsp;50</th><th scope="col" class="avg">Avg</th></tr>
+</thead><tbody>
+<tr><th scope="row">MPRNet</th><td><span class="p">25.28</span><span class="s">.955</span></td><td><span class="p">33.57</span><span class="s">.954</span></td><td><span class="p">33.54</span><span class="s">.927</span></td><td><span class="p">30.89</span><span class="s">.880</span></td><td><span class="p">27.56</span><span class="s">.779</span></td><td class="avg"><span class="p">30.17</span><span class="s">.899</span></td></tr>
+<tr><th scope="row">Gridformer</th><td><span class="p">30.37</span><span class="s">.970</span></td><td><span class="p">37.15</span><span class="s">.972</span></td><td><span class="p">33.93</span><span class="s">.931</span></td><td><span class="p">31.37</span><span class="s">.887</span></td><td><span class="p">28.11</span><span class="s">.801</span></td><td class="avg"><span class="p">32.19</span><span class="s">.912</span></td></tr>
+<tr><th scope="row">Art-PromptIR</th><td><span class="p">30.83</span><span class="s best">.979</span></td><td><span class="p">37.94</span><span class="s">.982</span></td><td><span class="p">34.06</span><span class="s">.934</span></td><td><span class="p">31.42</span><span class="s">.891</span></td><td><span class="p">28.14</span><span class="s">.801</span></td><td class="avg"><span class="p">32.48</span><span class="s">.917</span></td></tr>
+<tr><th scope="row">DA-CLIP</th><td><span class="p">29.46</span><span class="s">.963</span></td><td><span class="p">36.28</span><span class="s">.968</span></td><td><span class="p">30.02</span><span class="s">.821</span></td><td><span class="p">24.86</span><span class="s">.585</span></td><td><span class="p">22.29</span><span class="s">.476</span></td><td class="avg"><span class="p">28.58</span><span class="s">.763</span></td></tr>
+<tr><th scope="row">UniProcessor</th><td><span class="p best">31.66</span><span class="s best">.979</span></td><td><span class="p">38.17</span><span class="s">.982</span></td><td><span class="p">34.08</span><span class="s">.935</span></td><td><span class="p">31.42</span><span class="s">.891</span></td><td><span class="p">28.17</span><span class="s">.803</span></td><td class="avg"><span class="p">32.70</span><span class="s">.918</span></td></tr>
+<tr><th scope="row">PromptIR</th><td><span class="p">30.58</span><span class="s">.974</span></td><td><span class="p">36.37</span><span class="s">.972</span></td><td><span class="p">33.98</span><span class="s">.933</span></td><td><span class="p">31.31</span><span class="s">.888</span></td><td><span class="p">28.06</span><span class="s">.799</span></td><td class="avg"><span class="p">32.06</span><span class="s">.913</span></td></tr>
+<tr><th scope="row">MoCE-IR</th><td><span class="p">31.34</span><span class="s best">.979</span></td><td><span class="p">38.57</span><span class="s best">.984</span></td><td><span class="p">34.11</span><span class="s">.932</span></td><td><span class="p">31.45</span><span class="s">.888</span></td><td><span class="p">28.18</span><span class="s">.800</span></td><td class="avg"><span class="p">32.73</span><span class="s">.917</span></td></tr>
+<tr class="ours"><th scope="row">CART <span class="ours-tag">ours</span></th><td><span class="p">30.96</span><span class="s">.977</span></td><td><span class="p best">38.82</span><span class="s best">.984</span></td><td><span class="p best">34.45</span><span class="s best">.949</span></td><td><span class="p best">32.19</span><span class="s best">.926</span></td><td><span class="p best">29.08</span><span class="s best">.877</span></td><td class="avg"><span class="p best">33.10</span><span class="s best">.943</span></td></tr>
+</tbody></table></div>
+          <p class="table-key">Each cell shows PSNR (dB) above SSIM. <b>Bold</b> is the best value in its column.</p>
+        </div>
+
+        <div role="tabpanel" id="panel-5d" aria-labelledby="tab-5d" tabindex="0" hidden>
+          <p class="table-caption" id="cap-5d">The three tasks above plus deblurring on GoPro and low-light enhancement on LOL-v1. CART has the best average, <strong>+0.29 dB</strong> over MoCE-IR, including <strong>+0.87 dB on low-light enhancement</strong>, and stays on par with the best prior method on dehazing and deblurring.</p>
+          <div class="table-scroll"><table class="results" aria-describedby="cap-5d">
+<thead>
+<tr class="group"><th></th><th colspan="1">Dehazing</th><th colspan="1">Deraining</th><th colspan="1">Denoising</th><th colspan="1">Deblurring</th><th colspan="1">Low-light</th><th colspan="1" class="avg"></th></tr>
+<tr><th scope="col">Method</th><th scope="col">SOTS</th><th scope="col">Rain100L</th><th scope="col">BSD68 &sigma;&thinsp;=&thinsp;25</th><th scope="col">GoPro</th><th scope="col">LOL-v1</th><th scope="col" class="avg">Avg</th></tr>
+</thead><tbody>
+<tr><th scope="row">NAFNet</th><td><span class="p">25.23</span><span class="s">.939</span></td><td><span class="p">35.56</span><span class="s">.967</span></td><td><span class="p">31.02</span><span class="s">.883</span></td><td><span class="p">26.53</span><span class="s">.808</span></td><td><span class="p">20.49</span><span class="s">.809</span></td><td class="avg"><span class="p">27.76</span><span class="s">.881</span></td></tr>
+<tr><th scope="row">DGUNet</th><td><span class="p">24.78</span><span class="s">.940</span></td><td><span class="p">36.62</span><span class="s">.971</span></td><td><span class="p">31.10</span><span class="s">.883</span></td><td><span class="p">27.25</span><span class="s">.837</span></td><td><span class="p">21.87</span><span class="s">.823</span></td><td class="avg"><span class="p">28.32</span><span class="s">.891</span></td></tr>
+<tr><th scope="row">Restormer</th><td><span class="p">24.09</span><span class="s">.927</span></td><td><span class="p">34.81</span><span class="s">.962</span></td><td><span class="p">31.49</span><span class="s">.884</span></td><td><span class="p">27.22</span><span class="s">.829</span></td><td><span class="p">20.41</span><span class="s">.806</span></td><td class="avg"><span class="p">27.60</span><span class="s">.881</span></td></tr>
+<tr><th scope="row">MambaIR</th><td><span class="p">25.81</span><span class="s">.944</span></td><td><span class="p">36.55</span><span class="s">.971</span></td><td><span class="p">31.41</span><span class="s">.884</span></td><td><span class="p">28.61</span><span class="s">.875</span></td><td><span class="p">22.49</span><span class="s">.832</span></td><td class="avg"><span class="p">28.97</span><span class="s">.901</span></td></tr>
+<tr><th scope="row">Transweather</th><td><span class="p">21.32</span><span class="s">.885</span></td><td><span class="p">29.43</span><span class="s">.905</span></td><td><span class="p">29.00</span><span class="s">.841</span></td><td><span class="p">25.12</span><span class="s">.757</span></td><td><span class="p">21.21</span><span class="s">.792</span></td><td class="avg"><span class="p">25.22</span><span class="s">.836</span></td></tr>
+<tr><th scope="row">IDR</th><td><span class="p">25.24</span><span class="s">.943</span></td><td><span class="p">35.63</span><span class="s">.965</span></td><td><span class="p best">31.60</span><span class="s">.887</span></td><td><span class="p">27.87</span><span class="s">.846</span></td><td><span class="p">21.34</span><span class="s">.826</span></td><td class="avg"><span class="p">28.34</span><span class="s">.893</span></td></tr>
+<tr><th scope="row">Gridformer</th><td><span class="p">26.79</span><span class="s">.951</span></td><td><span class="p">36.61</span><span class="s">.971</span></td><td><span class="p">31.45</span><span class="s">.885</span></td><td><span class="p">29.22</span><span class="s">.884</span></td><td><span class="p">22.59</span><span class="s">.831</span></td><td class="avg"><span class="p">29.33</span><span class="s">.904</span></td></tr>
+<tr><th scope="row">InstructIR</th><td><span class="p">27.10</span><span class="s">.956</span></td><td><span class="p">36.84</span><span class="s">.973</span></td><td><span class="p">31.40</span><span class="s">.873</span></td><td><span class="p">29.40</span><span class="s">.886</span></td><td><span class="p">23.00</span><span class="s">.836</span></td><td class="avg"><span class="p">29.55</span><span class="s">.908</span></td></tr>
+<tr><th scope="row">MoCE-IR</th><td><span class="p best">30.48</span><span class="s">.974</span></td><td><span class="p">38.04</span><span class="s">.982</span></td><td><span class="p">31.34</span><span class="s">.887</span></td><td><span class="p best">30.05</span><span class="s best">.899</span></td><td><span class="p">23.00</span><span class="s">.852</span></td><td class="avg"><span class="p">30.58</span><span class="s">.919</span></td></tr>
+<tr class="ours"><th scope="row">CART <span class="ours-tag">ours</span></th><td><span class="p">30.35</span><span class="s best">.976</span></td><td><span class="p best">38.87</span><span class="s best">.984</span></td><td><span class="p">31.59</span><span class="s best">.917</span></td><td><span class="p">29.70</span><span class="s">.895</span></td><td><span class="p best">23.87</span><span class="s best">.861</span></td><td class="avg"><span class="p best">30.87</span><span class="s best">.927</span></td></tr>
+</tbody></table></div>
+          <p class="table-key">Each cell shows PSNR (dB) above SSIM. <b>Bold</b> is the best value in its column.</p>
+        </div>
+
+        <div role="tabpanel" id="panel-abl" aria-labelledby="tab-abl" tabindex="0" hidden>
+          <p class="table-caption" id="cap-abl">Each variant changes one component and keeps the backbone, schedule and <var>K</var>&thinsp;=&thinsp;4 experts; a removed router is replaced by a single FLOPs-equivalent expert. Replacing multi-hot supervision with an 11-class label costs the most (<strong>−0.80 dB</strong>). Removing channel routing hurts more than removing spatial routing, and removing both costs slightly more than the two drops added together.</p>
+          <div class="table-scroll"><table class="results" aria-describedby="cap-abl"><thead><tr><th scope="col">Variant</th><th scope="col">Single</th><th scope="col">Two</th><th scope="col">Three</th><th scope="col" class="avg">Avg</th><th scope="col" class="delta">&Delta; Avg PSNR</th></tr></thead><tbody>
+<tr class="ours"><th scope="row">CART <span class="ours-tag">full model</span></th><td><span class="p">33.64</span><span class="s">.947</span></td><td><span class="p">28.60</span><span class="s">.884</span></td><td><span class="p">25.95</span><span class="s">.814</span></td><td class="avg"><span class="p">29.95</span><span class="s">.894</span></td><td class="delta">&mdash;</td></tr>
+<tr class="section"><th colspan="6" scope="rowgroup">Multi-hot classification supervision</th></tr>
+<tr><th scope="row">Single-label (11-class CE)</th><td><span class="p">32.67</span><span class="s">.945</span></td><td><span class="p">27.83</span><span class="s">.878</span></td><td><span class="p">25.40</span><span class="s">.805</span></td><td class="avg"><span class="p">29.15</span><span class="s">.889</span></td><td class="delta">&minus;0.80</td></tr>
+<tr class="section"><th colspan="6" scope="rowgroup">Spatial/channel mixer design</th></tr>
+<tr><th scope="row">w/o spatial routing</th><td><span class="p">33.59</span><span class="s">.948</span></td><td><span class="p">28.58</span><span class="s">.884</span></td><td><span class="p">25.86</span><span class="s">.812</span></td><td class="avg"><span class="p">29.90</span><span class="s">.894</span></td><td class="delta">&minus;0.05</td></tr>
+<tr><th scope="row">w/o channel routing</th><td><span class="p">33.24</span><span class="s">.947</span></td><td><span class="p">28.15</span><span class="s">.881</span></td><td><span class="p">25.72</span><span class="s">.809</span></td><td class="avg"><span class="p">29.56</span><span class="s">.892</span></td><td class="delta">&minus;0.39</td></tr>
+<tr><th scope="row">w/o both routing</th><td><span class="p">32.95</span><span class="s">.946</span></td><td><span class="p">28.07</span><span class="s">.882</span></td><td><span class="p">25.79</span><span class="s">.812</span></td><td class="avg"><span class="p">29.43</span><span class="s">.893</span></td><td class="delta">&minus;0.52</td></tr>
+<tr class="section"><th colspan="6" scope="rowgroup">Training objective</th></tr>
+<tr><th scope="row">w/o L<sub>task</sub></th><td><span class="p">33.14</span><span class="s">.944</span></td><td><span class="p">28.19</span><span class="s">.878</span></td><td><span class="p">25.48</span><span class="s">.803</span></td><td class="avg"><span class="p">29.49</span><span class="s">.889</span></td><td class="delta">&minus;0.46</td></tr>
+<tr><th scope="row">w/o L<sub>lb</sub></th><td><span class="p">32.88</span><span class="s">.947</span></td><td><span class="p">28.14</span><span class="s">.883</span></td><td><span class="p">25.69</span><span class="s">.812</span></td><td class="avg"><span class="p">29.42</span><span class="s">.893</span></td><td class="delta">&minus;0.53</td></tr>
+<tr><th scope="row">w/o L<sub>cdrl</sub></th><td><span class="p">33.15</span><span class="s">.946</span></td><td><span class="p">28.28</span><span class="s">.881</span></td><td><span class="p">25.73</span><span class="s">.809</span></td><td class="avg"><span class="p">29.59</span><span class="s">.892</span></td><td class="delta">&minus;0.36</td></tr>
+<tr><th scope="row">w/o L<sub>ms</sub></th><td><span class="p">33.39</span><span class="s">.947</span></td><td><span class="p">28.55</span><span class="s">.884</span></td><td><span class="p">25.77</span><span class="s">.813</span></td><td class="avg"><span class="p">29.80</span><span class="s">.894</span></td><td class="delta">&minus;0.15</td></tr>
+</tbody></table></div>
+          <p class="table-key">Cells average the single-, two- and three-degradation conditions of CDD-11 (PSNR in dB above SSIM). Δ is the change in average PSNR relative to the full model.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="comparison">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Visual comparison</p>
+        <h2>See the difference on CDD-11</h2>
+        <p class="lead">Drag the divider to compare CART (right) with the input, two strong baselines, or the ground truth (left).</p>
+      </div>
+
+      <div class="compare" data-compare>
+        <div class="compare-stage" style="--pos:50%">
+          <img class="compare-base" src="static/images/compare/haze_cart.jpg" width="542" height="365" alt="CART restoration of the haze scene" draggable="false">
+          <img class="compare-ref" src="static/images/compare/haze_input.jpg" width="542" height="365" alt="Degraded input of the haze scene" draggable="false">
+          <span class="compare-tag compare-tag-left" data-ref-label>Input</span>
+          <span class="compare-tag compare-tag-right">CART (ours)</span>
+          <div class="compare-divider" role="slider" tabindex="0" aria-label="Comparison divider position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% of the reference shown"><span class="compare-knob" aria-hidden="true"></span></div>
+        </div>
+
+        <div class="compare-panel">
+          <p class="control-label" id="scene-label">Scene</p>
+          <div class="segmented" role="group" aria-labelledby="scene-label">
+            <button type="button" data-scene="haze" aria-pressed="true">Haze</button>
+            <button type="button" data-scene="haze-rain" aria-pressed="false">Haze + Rain</button>
+            <button type="button" data-scene="low-haze-rain" aria-pressed="false">Low + Haze + Rain</button>
           </div>
-          <p class="has-text-centered">
-            Illustration of content and task-aware image restoration. <strong>Left)</strong> Image patches with varying texture complexity and degradation levels. <strong>Right)</strong> We dynamically apply self-attention for complex regions/tasks, while using convolution for simple regions/tasks.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End teaser image -->
-
-<!-- Gradio Demo -->
-<section class="section hero ">
-  <div class="hero-body">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Demo App 🤗</h2>
-        <script type="module"
-	src="https://gradio.s3-us-west-2.amazonaws.com/4.40.0/gradio.js"
-></script>
-
-<gradio-app src="https://jiachenjiang-cat-air.hf.space"></gradio-app>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- Youtube video -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <!-- Paper video. -->
-      <h2 class="title is-3">Video Presentation</h2>
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          
-          <div class="publication-video">
-            <!-- Youtube embed code here -->
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/st3VcdCYe1E" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+          <p class="control-label" id="ref-label">Compare CART with</p>
+          <div class="segmented" role="group" aria-labelledby="ref-label">
+            <button type="button" data-ref="input" aria-pressed="true">Input</button>
+            <button type="button" data-ref="onerestore" aria-pressed="false">OneRestore</button>
+            <button type="button" data-ref="moceir" aria-pressed="false">MoCE-IR</button>
+            <button type="button" data-ref="gt" aria-pressed="false">Ground truth</button>
           </div>
+          <p class="compare-note" data-scene-note aria-live="polite">On haze, OneRestore introduces a color cast and MoCE-IR leaves residual haze, while CART preserves natural tones.</p>
+        </div>
+      </div>
+
+      <figure class="figure">
+        <div class="figure-card"><a href="static/images/visual_compare.jpg" class="zoomable"><img src="static/images/visual_compare.jpg" width="2864" height="1906" loading="lazy" alt="Grid of results on three CDD-11 scenes (haze, haze plus rain, low-light plus haze plus rain) for the degraded input, OneRestore, MoCE-IR, CART and ground truth, each with zoomed crops and per-pixel error maps."></a></div>
+        <figcaption>Degraded input, OneRestore, MoCE-IR, CART and ground truth on three CDD-11 cases. Under each image: zoomed regions, then the per-pixel error map to the ground truth (darker means a smaller residual). Click to open at full resolution.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="analysis">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Analysis</p>
+        <h2>Do the routers learn where and what?</h2>
+        <p class="lead">Two probes on the CDD-11 test set check whether each mixer does the job it was designed for.</p>
+      </div>
+
+      <div class="split analysis-row">
+        <figure class="figure split-media">
+          <div class="figure-card"><img src="static/images/routing_spatial.png" width="1200" height="855" loading="lazy" alt="Violin plots of per-patch log MSE for patches routed to spatial experts E1 to E4; the mean rises steadily from about −2.5 at E1 to about −1.3 at E4."></div>
+          <figcaption>Per-patch log MSE, grouped by the spatial expert that processed the patch.</figcaption>
+        </figure>
+        <div class="split-text">
+          <h3><span class="dot dot-where" aria-hidden="true"></span>Spatial routing tracks patch difficulty</h3>
+          <p>Patch difficulty is measured as the log MSE between a degraded patch and its target. Grouped by assigned expert, <strong>the mean difficulty rises monotonically from E<sub>1</sub> to E<sub>4</sub></strong>: easy patches concentrate at the lightweight E<sub>1</sub>, and heavily corrupted patches reach the full-capacity E<sub>4</sub>. The router learns to match patch difficulty to expert capacity without any direct supervision on its decisions.</p>
+        </div>
+      </div>
+
+      <div class="analysis-wide">
+        <div class="analysis-wide-text">
+          <h3><span class="dot dot-what" aria-hidden="true"></span>Channel routing reflects compositional identity</h3>
+          <p>Each degradation is summarized by its most frequently selected expert at every channel-mixer block. Single degradations follow <strong>well-separated decoder paths</strong>. Composite inputs trace paths that <strong>largely overlap with their constituents</strong>; haze&thinsp;+&thinsp;rain, for example, blends the routes chosen for haze and for rain. The model reuses elemental structure and recombines it at inference.</p>
+        </div>
+        <figure class="figure">
+          <div class="figure-card"><img src="static/images/routing_channel.png" width="2000" height="626" loading="lazy" alt="Line charts of the most frequent channel expert at each decoder block. Left: rain, haze and low-light follow distinct paths. Right: haze plus rain, low plus rain, low plus haze and low plus haze plus rain follow paths that overlap with their constituents."></div>
+          <figcaption>Most frequent channel expert at each decoder block: single degradations (left) and composites (right).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="efficiency">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Efficiency</p>
+        <h2>Best quality at the lowest compute</h2>
+      </div>
+      <div class="split efficiency">
+        <figure class="figure split-media">
+          <div class="figure-card"><img src="static/images/flops.png" width="1200" height="898" loading="lazy" alt="Scatter plot of average PSNR on CDD-11 against FLOPs on a log scale. CART sits in the upper-left corner at about 30 dB and under 20 GFLOPs, above MoCE-IR, WGWSNet, PromptIR, AirNet and WeatherDiff."></div>
+          <figcaption>Average PSNR on CDD-11 against FLOPs (log scale).</figcaption>
+        </figure>
+        <div class="split-text">
+          <div class="table-scroll"><table class="results compact" aria-describedby="cap-eff"><thead><tr><th scope="col">Method</th><th scope="col">Params (M)</th><th scope="col">FLOPs (G)</th><th scope="col">Memory (MB)</th><th scope="col">Time (ms)</th></tr></thead><tbody>
+<tr><th scope="row">AirNet</th><td class="best">8.93</td><td>73.42</td><td>122</td><td>38.44</td></tr>
+<tr><th scope="row">PromptIR</th><td>35.59</td><td>43.18</td><td>288</td><td>35.33</td></tr>
+<tr><th scope="row">WGWS-Net</th><td>19.77</td><td>46.15</td><td class="best">113</td><td>60.71</td></tr>
+<tr><th scope="row">WeatherDiff</th><td>85.61</td><td>1658.45</td><td>431</td><td>383.75</td></tr>
+<tr><th scope="row">MoCE-IR</th><td>25.35</td><td>26.29</td><td>161</td><td>45.46</td></tr>
+<tr class="ours"><th scope="row">CART <span class="ours-tag">ours</span></th><td>32.58</td><td class="best">19.47</td><td>195</td><td class="best">32.11</td></tr>
+</tbody></table></div>
+          <p class="table-key" id="cap-eff">Measured on 1×3×128×128 inputs at batch size 1 on a single A5000 GPU in FP32. <b>Bold</b> is the lowest value in its column.</p>
+          <p>CART needs <strong>19.47 GFLOPs</strong>, 26% less than MoCE-IR, and runs fastest at <strong>32.11 ms</strong>. Because the mixture-of-experts design stores all <var>K</var> experts while activating one per input, it has more parameters and higher peak memory than MoCE-IR. We view this as a worthwhile trade, since compute and latency dominate at inference.</p>
         </div>
       </div>
     </div>
-  </div>
-</section>
-<!-- End youtube video -->
+  </section>
 
-
-
-<!-- <div class="image-comparison-group">
-  <div class="image-comparison">
-    <img class="image-before" src="static/images/noisy_0023.png" alt="Noisy">
-    <img class="image-after" src="static/images/0023.png" alt="Clean">
-    <div class="slider-line"></div>
-    <div class="slider-handle"></div>
-  </div>
-
-  <div class="image-comparison">
-    <img class="image-before" src="static/images/noisy_0023.png" alt="Noisy">
-    <img class="image-after" src="static/images/mask_0023.png" alt="Mask">
-  </div>
-</div>
-
-
-<div class="image-comparison-group">
-  <div class="image-comparison">
-    <img class="image-before" src="static/images/rain_070.png" alt="Noisy">
-    <img class="image-after" src="static/images/derain_070.png" alt="Clean">
-    <div class="slider-line"></div>
-    <div class="slider-handle"></div>
-  </div>
-
-  <div class="image-comparison">
-    <img class="image-before" src="static/images/rain_070.png" alt="Noisy">
-    <img class="image-after" src="static/images/mask_derain_070.png" alt="Mask">
-  </div>
-</div> -->
-
-
-
-
-<!-- Teaser video-->
-<!-- <section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <video poster="" id="tree" autoplay controls muted loop height="100%"> -->
-        <!-- Your video here -->
-        <!-- <source src="static/videos/banner_video.mp4"
-        type="video/mp4">
-      </video>
-      <h2 class="subtitle has-text-centered">
-        Aliquam vitae elit ullamcorper tellus egestas pellentesque. Ut lacus tellus, maximus vel lectus at, placerat pretium mi. Maecenas dignissim tincidunt vestibulum. Sed consequat hendrerit nisl ut maximus. 
-      </h2>
-    </div>
-  </div>
-</section> -->
-<!-- End teaser video -->
-
-
-
-<!-- Paper abstract -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            All-in-one image restoration seeks to recover high-quality images from various types of degradation using a single model, without prior knowledge of the corruption source. However, existing methods often struggle to effectively and efficiently handle multiple degradation types. We present Cat-AIR, a novel <strong>C</strong>ontent <strong>A</strong>nd <strong>T</strong>ask-aware framework for <strong>A</strong>ll-in-one <strong>I</strong>mage <strong>R</strong>estoration. Cat-AIR incorporates an alternating spatial-channel attention mechanism that adaptively balances the local and global information for different tasks. Specifically, we introduce cross-layer channel attentions and cross-feature spatial attentions that allocate computations based on content and task complexity. Furthermore, we propose a smooth learning strategy that allows for seamless adaptation to new restoration tasks while maintaining performance on existing ones. Extensive experiments demonstrate that Cat-AIR achieves state-of-the-art results across a wide range of restoration tasks, requiring fewer FLOPs than previous methods, establishing new benchmarks for efficient all-in-one image restoration.
-          </p>
-        </div>
+  <section class="section" id="bibtex">
+    <div class="wrap prose">
+      <p class="eyebrow">Citation</p>
+      <h2>BibTeX</h2>
+      <div class="bibtex">
+        <button type="button" class="copy-btn" data-copy="#bibtex-code" aria-label="Copy BibTeX to clipboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span>
+        </button>
+<pre><code id="bibtex-code">@inproceedings{jiang2026cart,
+  title     = {Learning Where and What to Restore for Composite Image Restoration},
+  author    = {Jiang, Jiachen and Ding, Tianyu and Zhang, Ke and Zhou, Jinxin and
+               Chen, Tianyi and Zharkov, Ilya and Zhu, Zhihui and Liang, Luming},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026}
+}</code></pre>
       </div>
     </div>
-  </div>
-</section>
-<!-- End paper abstract -->
+  </section>
 
-<!-- FLOPs vs PSNR and Model Architecture -->
-<section class="section hero is-light">
-  <div class="hero-body">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <div class="columns">
-          <div class="column is-half">
-            <h2 class="title is-3">FLOPs vs PSNR comparison.</h2>
-            <div class="content has-text-centered">
-              <img src="static/images/flops_vs_psnr.png" alt="FLOPs vs PSNR" style="width: 80%; max-width: 480px;">
-              <figcaption>Average performance (PSNR vs. FLOPs) across three degradations (denoising, deraining, dehazing) and five degradations (including deblurring and low-light enhancement). Our methods achieve state-of-the-art results with lower computations.</figcaption>
-            </div>
-          </div>
-          <div class="column is-half">
-            <h2 class="title is-3">Cat-AIR architecture</h2>
-            <div class="content has-text-centered">
-              <img src="static/images/arch.png" alt="Model Architecture" style="width: 100%; max-width: 600px;">
-              <figcaption>Overview of Cat-AIR. Our design features alternating channel and spatial attention mechanisms, where channel attention complexity scales across layers and spatial attention complexity adapts based on features. Prompt modules between decoder blocks are inserted to identify degradations.</figcaption>
-            </div>
-          </div>
-        </div>
-      </div>
+  <section class="section alt section-tight" id="earlier">
+    <div class="wrap prose">
+      <h2 class="h-small">Earlier version: Cat-AIR</h2>
+      <p>This paper first appeared in March 2025 as <em>Cat-AIR: Content and Task-Aware All-in-One Image Restoration</em> (<a href="https://arxiv.org/abs/2503.17915v1">arXiv v1</a>). The NeurIPS camera-ready version renames the method to CART and extends it to composite degradations. Resources released with the earlier version:</p>
+      <ul class="resource-list">
+        <li><a href="https://huggingface.co/spaces/jiachenjiang/Cat-AIR">Cat-AIR demo on Hugging Face</a></li>
+        <li><a href="https://huggingface.co/collections/jiachenjiang/cat-air-6703f63c41373954c1f36aa0">Cat-AIR models on Hugging Face</a></li>
+        <li><a href="https://www.youtube.com/watch?v=st3VcdCYe1E">Cat-AIR video presentation</a></li>
+      </ul>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Method Section -->
-<section class="section hero is-light" >
-  <div class="hero-body">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Method</h2>
-        <div class="content">
-          <p class="has-text-justified">
-            The core of the method lies in an alternating spatial-channel attention mechanism, which adaptively balances local and global information through cross-layer channel attention and cross-feature spatial attention. These mechanisms dynamically allocate computational resources based on both task and content complexity—using lightweight convolution for simple regions and powerful self-attention for complex ones. </p>
-          <div class="columns">
-            <div class="column is-one-third">
-              <figure class="image">
-                <img src="static/images/channel_attn.png" alt="Channel Attention Mechanism" style="width: 122%; max-width: 800px;">
-                <figcaption>Cross-Layer Channel Attention</figcaption>
-              </figure>
-            </div>
-            <div class="column is-two-thirds">
-              <figure class="image">
-                <img src="static/images/spat.png" alt="Spatial Attention Mechanism">
-                <figcaption>Cross-Feature Spatial attention</figcaption>
-              </figure>
-            </div>
-          </div>
-          <!-- <p class="has-text-justified">
-            Architectural diagrams of (a) cross-layer channel attention and (b) cross-feature spatial attention mechanisms.
-          </p> -->
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+</main>
 
-
-<!-- Results Section -->
-<section class="section hero is-light">
-  <div class="hero-body">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-full">
-        <h2 class="title is-3">Results Visualization</h2>
-        <div class="content">
-          <figure class="image">
-            <img src="static/images/ttt.png" alt="Results Image" style="width: 100%;">
-            <figcaption>Visual comparison on five image restoration tasks.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- Mask Visualization Section -->
-<section class="section hero is-light">
-  <div class="hero-body">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Mask Visualization</h2>
-        <div class="content">
-          <div class="columns">
-            <div class="column is-half">
-              <figure class="image">
-                <img src="static/images/mask-content.png" alt="Content-Awareness Visualization">
-                <figcaption>Content-Awareness</figcaption>
-              </figure>
-            </div>
-            <div class="column is-half">
-              <figure class="image">
-                <img src="static/images/mask-noise.png" alt="Task-Awareness Visualization">
-                <figcaption>Task-Awareness</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- Image carousel -->
-<!-- <section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <div id="results-carousel" class="carousel results-carousel">
-       <div class="item">
-        <img src="static/images/carousel1.jpg" alt="MY ALT TEXT"/>
-        <h2 class="subtitle has-text-centered">
-          First image description.
-        </h2>
-      </div>
-      <div class="item">
-        <img src="static/images/carousel2.jpg" alt="MY ALT TEXT"/>
-        <h2 class="subtitle has-text-centered">
-          Second image description.
-        </h2>
-      </div>
-      <div class="item">
-        <img src="static/images/carousel3.jpg" alt="MY ALT TEXT"/>
-        <h2 class="subtitle has-text-centered">
-         Third image description.
-       </h2>
-     </div>
-     <div class="item">
-      <img src="static/images/carousel4.jpg" alt="MY ALT TEXT"/>
-      <h2 class="subtitle has-text-centered">
-        Fourth image description.
-      </h2>
-    </div>
-  </div>
-</div>
-</div>
-</section> -->
-<!-- End image carousel -->
-
-
-
-
-
-
-
-<!-- Video carousel -->
-<!-- <section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3">Another Carousel</h2>
-      <div id="results-carousel" class="carousel results-carousel">
-        <div class="item item-video1">
-          <video poster="" id="video1" autoplay controls muted loop height="100%">
-            <source src="static/videos/carousel1.mp4"
-            type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-video2">
-          <video poster="" id="video2" autoplay controls muted loop height="100%">
-            <source src="static/videos/carousel2.mp4"
-            type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-video3">
-          <video poster="" id="video3" autoplay controls muted loop height="100%">\
-            <source src="static/videos/carousel3.mp4"
-            type="video/mp4">
-          </video>
-        </div>
-      </div>
-    </div>
-  </div>
-</section> -->
-<!-- End video carousel -->
-
-
-
-
-
-
-<!-- Paper poster -->
-<!-- <section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Poster</h2>
-
-      <iframe  src="static/pdfs/sample.pdf" width="100%" height="550">
-          </iframe>
-        
-      </div>
-    </div>
-  </section> -->
-<!--End paper poster -->
-
-
-<!--BibTex citation -->
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre><code>@misc{jiang2025cataircontenttaskawareallinone,
-        title={Cat-AIR: Content and Task-Aware All-in-One Image Restoration}, 
-        author={Jiachen Jiang and Tianyu Ding and Ke Zhang and Jinxin Zhou and Tianyi Chen and Ilya Zharkov and Zhihui Zhu and Luming Liang},
-        year={2025},
-        eprint={2503.17915},
-        archivePrefix={arXiv},
-        primaryClass={eess.IV},
-        url={https://arxiv.org/abs/2503.17915}, 
-  }</code></pre>
-    </div>
-</section>
-<!--End BibTex citation -->
-
-
-  <footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-
-          <p>
-            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-             <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-
-        </div>
-      </div>
-    </div>
+<footer class="footer">
+  <div class="wrap">
+    <p>Last updated September 2026 · <a href="https://kongwanbianjinyu.github.io/">Jiachen Jiang’s homepage</a></p>
   </div>
 </footer>
 
-<!-- Statcounter tracking code -->
-  
-<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
-
-    <!-- End of Statcounter Code -->
-
-  </body>
-  </html>
+</body>
+</html>
