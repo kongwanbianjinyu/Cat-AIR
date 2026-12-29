@@ -49,6 +49,7 @@
       <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CART
     </a>
     <div class="topnav-links">
+      <a href="#video">Video</a>
       <a href="#abstract">Abstract</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
@@ -89,6 +90,9 @@
       <a class="btn" href="https://arxiv.org/abs/2503.17915">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>arXiv
       </a>
+      <a class="btn btn-ghost" href="#video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l5-2.8z"/></svg>Video
+      </a>
       <a class="btn btn-ghost" href="#bibtex">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1M16 4h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></svg>BibTeX
       </a>
@@ -105,33 +109,25 @@
         <div class="figure-card"><img src="static/images/teaser.jpg" width="2400" height="535" alt="Left: a windmill image split into patches, each colored by the expert it is routed to, from E1 for flat sky to E4 for detailed structures. Right: the expert chosen at each decoder block for low-light, rain, and low-light plus rain inputs; the composite path blends the two single-degradation paths."></div>
         <figcaption><strong>Composite restoration needs to decide where and what to restore.</strong> <em>Left (where):</em> every patch is routed to one of four capacity-graded experts, from E<sub>1</sub> (simple) to E<sub>4</sub> (complex); flat regions use lightweight experts and detailed regions use high-capacity ones. <em>Right (what):</em> the expert chosen at each decoder block traces a path; each degradation follows its own trajectory, and the composite Low+Rain path (dashed) blends its constituents.</figcaption>
       </figure>
+    </div>
+  </section>
 
-      <div class="stats">
-        <div class="stat">
-          <p class="stat-label">Average PSNR on CDD-11</p>
-          <p class="stat-value">29.95 <span class="unit">dB</span></p>
-          <p class="stat-delta good">+0.90 dB vs. MoCE-IR</p>
-        </div>
-        <div class="stat">
-          <p class="stat-label">CDD-11 conditions ranked best</p>
-          <p class="stat-value">10 <span class="unit">of 11</span></p>
-          <p class="stat-delta">in PSNR · all 11 in SSIM</p>
-        </div>
-        <div class="stat">
-          <p class="stat-label">Compute per 128×128 input</p>
-          <p class="stat-value">19.47 <span class="unit">GFLOPs</span></p>
-          <p class="stat-delta good">−26% vs. MoCE-IR</p>
-        </div>
-        <div class="stat">
-          <p class="stat-label">Runtime on one A5000</p>
-          <p class="stat-value">32.11 <span class="unit">ms</span></p>
-          <p class="stat-delta">Fastest of all compared methods</p>
-        </div>
+  <section class="section alt" id="video">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Video</p>
+        <h2>The paper in nine minutes</h2>
+      </div>
+      <div class="video-card">
+        <video controls preload="metadata" playsinline poster="static/images/video_poster.jpg" width="1920" height="1080" aria-label="Narrated video explaining CART">
+          <source src="static/videos/cart_en.mp4" type="video/mp4">
+          <a href="static/videos/cart_en.mp4">Download the video</a>
+        </video>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="abstract">
+  <section class="section" id="abstract">
     <div class="wrap prose">
       <p class="eyebrow">Abstract</p>
       <h2 class="sr-only">Abstract</h2>
@@ -139,7 +135,7 @@
     </div>
   </section>
 
-  <section class="section" id="motivation">
+  <section class="section alt" id="motivation">
     <div class="wrap split">
       <div class="split-text">
         <p class="eyebrow">Motivation</p>
@@ -157,7 +153,7 @@
     </div>
   </section>
 
-  <section class="section alt" id="method">
+  <section class="section" id="method">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Method</p>
@@ -442,7 +438,7 @@
 
 <footer class="footer">
   <div class="wrap">
-    <p>Last updated September 2026 · <a href="https://kongwanbianjinyu.github.io/">Jiachen Jiang’s homepage</a></p>
+    <p>Last updated December 2026 · <a href="https://kongwanbianjinyu.github.io/">Jiachen Jiang’s homepage</a></p>
   </div>
 </footer>
 

@@ -315,40 +315,15 @@ sub, sup { line-height: 0; }
 .figure figcaption strong { color: var(--ink); }
 .zoomable { display: block; cursor: zoom-in; }
 
-/* ---------- Stat tiles ---------- */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 36px;
-}
-@media (min-width: 900px) {
-  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-}
-.stat {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 16px 18px;
+/* ---------- Video ---------- */
+.video-card {
+  border-radius: var(--radius);
+  overflow: hidden;
   background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(21, 26, 45, 0.06), 0 16px 40px -20px rgba(21, 26, 45, 0.35);
 }
-.stat p { margin: 0; }
-.stat-label { color: var(--muted); font-size: 0.85rem; line-height: 1.35; }
-.stat-value {
-  color: var(--ink);
-  font-weight: 600;
-  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-  margin: 6px 0 4px !important;
-}
-.stat-value .unit {
-  color: var(--muted);
-  font-size: 0.6em;
-  font-weight: 500;
-  letter-spacing: 0;
-}
-.stat-delta { color: var(--muted); font-size: 0.84rem; line-height: 1.35; }
-.stat-delta.good { color: var(--good); font-weight: 600; }
+.video-card video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #fff; }
 
 /* ---------- Abstract ---------- */
 .abstract { font-size: 1.08rem; line-height: 1.75; color: var(--text); margin: 0; }
